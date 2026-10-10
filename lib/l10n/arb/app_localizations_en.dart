@@ -1413,10 +1413,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nearest standard mix covering this depth';
 
   @override
-  String get gasCalculators_bestMix_recommendedMix => 'Recommended mix';
+  String get gasCalculators_bestMix_recommendedMix => 'Calculated mix';
+
+  @override
+  String gasCalculators_bestMix_semanticsLabel(String mix, String mod) {
+    return 'Calculated mix $mix, MOD $mod';
+  }
+
+  @override
+  String gasCalculators_bestMix_showAllMixes(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get gasCalculators_bestMix_showFewerMixes => 'Show fewer';
 
   @override
   String get gasCalculators_bestMix_withoutHelium => 'Without helium';
+
+  @override
+  String get gasCalculators_bestMix_ccrSource => 'Gas source';
+
+  @override
+  String get gasCalculators_bestMix_ccrSourceBailout => 'Bailout';
+
+  @override
+  String get gasCalculators_bestMix_ccrSourceDiluent => 'Diluent';
+
+  @override
+  String get gasCalculators_bestMix_densityAware =>
+      'Keep gas density within limits';
+
+  @override
+  String get gasCalculators_bestMix_eadLabel => 'EAD at depth';
+
+  @override
+  String get gasCalculators_bestMix_heliumBoth =>
+      'Helium added to keep END and gas density within your limits.';
+
+  @override
+  String get gasCalculators_bestMix_heliumDensity =>
+      'Helium added to keep gas density within limits.';
+
+  @override
+  String get gasCalculators_bestMix_mode => 'Mode';
+
+  @override
+  String get gasCalculators_bestMix_modeCcrTec => 'CCR Tec';
+
+  @override
+  String get gasCalculators_bestMix_modeCcrTecHint =>
+      'Closed circuit: Diluent checks against the diluent\'s flush ppO2, Bailout against your OC deco (maximum) ppO2.';
+
+  @override
+  String get gasCalculators_bestMix_modeOcTec => 'OC Tec';
+
+  @override
+  String get gasCalculators_bestMix_modeOcTecHint =>
+      'Trimix on open circuit, checked against your working ppO2 limit.';
+
+  @override
+  String get gasCalculators_bestMix_modeRec => 'Rec';
+
+  @override
+  String get gasCalculators_bestMix_modeRecHint =>
+      'Nitrox for recreational diving, as today.';
 
   @override
   String get gasCalculators_planningCaveat =>
@@ -3095,6 +3156,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currencyRule_generic_refresher_name => 'Refresher';
 
   @override
+  String get currencyRule_tdi_refresher_name => 'TDI refresher';
+
+  @override
   String get currencyRule_first_aid_24mo_name => 'First aid and CPR renewal';
 
   @override
@@ -3131,6 +3195,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get currencyRule_generic_refresher_advisory =>
       'Most agencies suggest a refresher after six to twelve months without diving.';
+
+  @override
+  String get currencyRule_tdi_refresher_advisory =>
+      'TDI suggests a refresher after six to twelve months without technical diving.';
 
   @override
   String get currencyRule_first_aid_advisory =>
@@ -3545,6 +3613,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get certifications_edit_group_specialties => 'Specialties';
+
+  @override
+  String get certifications_edit_group_tdiOpenCircuit => 'Open Circuit';
+
+  @override
+  String get certifications_edit_group_tdiRebreather => 'Rebreather';
+
+  @override
+  String get certifications_edit_group_tdiService => 'Service';
+
+  @override
+  String get certifications_edit_group_tdiOverhead => 'Overhead';
+
+  @override
+  String get certifications_edit_group_tdiProfessional => 'Professional';
 
   @override
   String get certifications_edit_help_expiryDate =>
@@ -9515,6 +9598,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diveLog_tank_section_gasMix => 'Gas Mix';
 
   @override
+  String get diveLog_tank_computerMix_matches =>
+      'Recorded by your dive computer';
+
+  @override
+  String diveLog_tank_computerMix_differs(String mix) {
+    return 'Your dive computer recorded $mix';
+  }
+
+  @override
+  String get diveLog_tank_computerMix_restore => 'Restore';
+
+  @override
   String get diveLog_tank_selectPreset => 'Select Preset...';
 
   @override
@@ -9795,6 +9890,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get divePlanner_action_editTank => 'Edit Tank';
+
+  @override
+  String divePlanner_action_fillBestMix(String depth, String mix) {
+    return 'Best mix for $depth: $mix';
+  }
 
   @override
   String get divePlanner_action_moreOptions => 'More options';
@@ -14523,18 +14623,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get equipment_edit_saveButton_edit => 'Save Changes';
-
-  @override
-  String get equipment_edit_saveButton_new => 'Add Equipment';
-
-  @override
-  String get equipment_edit_saveTooltip_edit => 'Save equipment changes';
-
-  @override
-  String get equipment_edit_saveTooltip_new => 'Add new equipment item';
-
-  @override
   String get equipment_edit_selectDate => 'Select Date';
 
   @override
@@ -14547,6 +14635,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String equipment_edit_snackbar_error(Object error) {
     return 'Error saving equipment: $error';
   }
+
+  @override
+  String get equipment_edit_snackbar_hiddenByView =>
+      'Saved, but the current list view hides it';
+
+  @override
+  String get equipment_edit_snackbar_showAction => 'Show';
 
   @override
   String get equipment_edit_snackbar_updated => 'Equipment updated';
@@ -15466,12 +15561,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipment_setEdit_notFoundTitle => 'Set Not Found';
 
   @override
-  String get equipment_setEdit_saveButton_edit => 'Save Changes';
-
-  @override
-  String get equipment_setEdit_saveButton_new => 'Create Set';
-
-  @override
   String get equipment_setEdit_saveTooltip_edit => 'Save equipment set changes';
 
   @override
@@ -15818,8 +15907,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gasCalculators_mod_fromProfile => 'From your diver profile';
 
   @override
-  String gasCalculators_mod_differsFromProfile(String value) {
-    return 'Differs from your profile ($value bar)';
+  String gasCalculators_differsFromProfile(String value) {
+    return 'Differs from your profile ($value)';
   }
 
   @override
@@ -16045,6 +16134,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gasCalculators_mnd_resultTitle => 'Maximum Narcotic Depth';
 
   @override
+  String get gasCalculators_icd_gasATitle => 'Current gas';
+
+  @override
+  String get gasCalculators_icd_gasBTitle => 'Switched-to gas';
+
+  @override
+  String get gasCalculators_icd_o2Percent => 'O2 %';
+
+  @override
+  String get gasCalculators_icd_hePercent => 'He %';
+
+  @override
+  String get gasCalculators_icd_n2Percent => 'N2 %';
+
+  @override
+  String get gasCalculators_icd_resultTitle => 'ICD Assessment';
+
+  @override
+  String get gasCalculators_icd_ok => 'No ICD risk under the rule of fifths.';
+
+  @override
+  String get gasCalculators_icd_caution =>
+      'Borderline: the nitrogen increase is close to the allowed maximum.';
+
+  @override
+  String gasCalculators_icd_violation(String increase, String max) {
+    return 'Rule of fifths violated: nitrogen rises $increase%, the allowed maximum is $max%.';
+  }
+
+  @override
+  String get gasCalculators_icd_disabledNotice =>
+      'The ICD assessment is turned off in Settings > Decompression.';
+
+  @override
+  String get gasCalculators_icd_suggestionsTitle => 'Make it comply';
+
+  @override
+  String gasCalculators_icd_suggestionKeepA(String he) {
+    return 'Keep the current gas, set the switched-to gas\'s He to $he%';
+  }
+
+  @override
+  String gasCalculators_icd_suggestionKeepB(String he) {
+    return 'Keep the switched-to gas, set the current gas\'s He to $he%';
+  }
+
+  @override
+  String get gasCalculators_icd_applyButton => 'Apply';
+
+  @override
+  String get gasCalculators_icd_infoTitle => 'About Isobaric Counterdiffusion';
+
+  @override
+  String get gasCalculators_icd_infoContent =>
+      'Isobaric counterdiffusion (ICD) is the risk that switching from a more helium-rich to a more nitrogen-rich gas increases total inert gas tension in tissue, because helium diffuses faster than nitrogen. The rule of fifths is a common rule of thumb: the nitrogen fraction should not rise by more than a fifth of how much the helium fraction falls.\n\nAgencies disagree on how much this matters in practice for a well-planned dive with standard gases. This calculator applies the rule of thumb to whichever two gases you enter; it is not a substitute for training or professional advice.';
+
+  @override
   String get gasCalculators_ppO2Limit => 'ppO₂ Limit';
 
   @override
@@ -16061,6 +16207,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gasCalculators_tab_mnd => 'MND/END';
+
+  @override
+  String get gasCalculators_tab_icd => 'ICD';
 
   @override
   String get gasCalculators_tab_blender => 'Trimix blender';
@@ -16551,6 +16700,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gasCalculators_desc_mnd => 'Narcosis depth limit for a mix';
+
+  @override
+  String get gasCalculators_desc_icd =>
+      'Isobaric counterdiffusion risk between two gases';
 
   @override
   String get gasCalculators_tab_density => 'Gas Density';
@@ -18831,7 +18984,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planning_card_gasCalculators_subtitle =>
-      'MOD, Best Mix, Consumption, Rock Bottom';
+      'Depth limits, mixes, gas use and blending';
 
   @override
   String get planning_card_gasCalculators_title => 'Gas Calculators';
@@ -18853,6 +19006,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get planning_info_disclaimer =>
       'These tools are for planning purposes only. Always verify calculations and follow your dive training.';
+
+  @override
+  String get planning_disclaimer_dialog_title => 'Planning Tools Disclaimer';
+
+  @override
+  String get planning_disclaimer_dialog_body =>
+      'The tools in this section are for planning purposes only. They do not replace your dive training or your dive computer. Always verify every calculation yourself before using it for a safety decision.';
+
+  @override
+  String get planning_disclaimer_dialog_confirm => 'I Understand';
+
+  @override
+  String get settings_conflict_field_hasAcceptedPlanningDisclaimer =>
+      'Planning disclaimer accepted';
 
   @override
   String get planning_section_tools => 'Tools';
@@ -18898,9 +19065,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appBar_title => 'Settings';
-
-  @override
-  String get settings_appearance_appLanguage => 'App Language';
 
   @override
   String get settings_appearance_displaySize => 'Display size';
@@ -19758,6 +19922,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Default metric shown on right axis';
 
   @override
+  String get settings_appearance_viewerFullscreen => 'Fullscreen mode';
+
+  @override
+  String get settings_appearance_viewerFullscreen_subtitle =>
+      'Whether the fullscreen dive profile and media viewer fill the window or the whole screen';
+
+  @override
+  String get settings_appearance_viewerFullscreen_window => 'Full window';
+
+  @override
+  String get settings_appearance_viewerFullscreen_screen => 'Full screen';
+
+  @override
   String get settings_appearance_subsection_decompressionMetrics =>
       'Decompression Metrics';
 
@@ -20362,20 +20539,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String settings_conflict_consequence_keep(
     String kept,
+    String keptKind,
     String discarded,
+    String discardedKind,
     String fields,
   ) {
-    return 'Keeps $kept\'s version. $discarded\'s values for $fields are discarded.';
+    String _temp0 = intl.Intl.selectLogic(keptKind, {
+      'thisDevice': 'this device\'s',
+      'otherDevice': 'the other device\'s',
+      'other': '$kept\'s',
+    });
+    String _temp1 = intl.Intl.selectLogic(discardedKind, {
+      'thisDevice': 'This device\'s',
+      'otherDevice': 'The other device\'s',
+      'other': '$discarded\'s',
+    });
+    return 'Keeps $_temp0 version. $_temp1 values for $fields are discarded.';
   }
 
   @override
-  String settings_conflict_consequence_keepBoth(String local, String remote) {
-    return 'Keeps $local\'s version and adds $remote\'s version as a separate copy.';
+  String settings_conflict_consequence_keepBoth(
+    String local,
+    String localKind,
+    String remote,
+    String remoteKind,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(localKind, {
+      'thisDevice': 'this device\'s',
+      'otherDevice': 'the other device\'s',
+      'other': '$local\'s',
+    });
+    String _temp1 = intl.Intl.selectLogic(remoteKind, {
+      'thisDevice': 'this device\'s',
+      'otherDevice': 'the other device\'s',
+      'other': '$remote\'s',
+    });
+    return 'Keeps $_temp0 version and adds $_temp1 version as a separate copy.';
   }
 
   @override
-  String settings_conflict_consequence_keepRecord(String device) {
-    return 'Keeps the record, with $device\'s values.';
+  String settings_conflict_consequence_keepRecord(
+    String device,
+    String deviceKind,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(deviceKind, {
+      'thisDevice': 'this device\'s',
+      'otherDevice': 'the other device\'s',
+      'other': '$device\'s',
+    });
+    return 'Keeps the record, with $_temp0 values.';
   }
 
   @override
@@ -20392,8 +20604,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String settings_conflict_deletedValues(String device) {
-    return 'The record as $device has it:';
+  String settings_conflict_deletedValues(String device, String deviceKind) {
+    String _temp0 = intl.Intl.selectLogic(deviceKind, {
+      'thisDevice': 'this device',
+      'otherDevice': 'the other device',
+      'other': '$device',
+    });
+    return 'The record as $_temp0 has it:';
   }
 
   @override
@@ -21110,6 +21327,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_conflict_field_endLimit => 'Narcotic depth limit';
+
+  @override
+  String get settings_conflict_field_icdWarningsEnabled =>
+      'ICD warnings enabled';
 
   @override
   String get settings_conflict_field_endLongitude => 'End longitude';
@@ -22315,8 +22536,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_conflict_keepBoth => 'Keep Both';
 
   @override
-  String settings_conflict_keepDevice(String device) {
-    return 'Keep $device';
+  String settings_conflict_keepDevice(String device, String deviceKind) {
+    String _temp0 = intl.Intl.selectLogic(deviceKind, {
+      'thisDevice': 'Keep this device\'s version',
+      'otherDevice': 'Keep the other device\'s version',
+      'other': 'Keep $device',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -22339,6 +22565,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$fields and $_temp0';
   }
+
+  @override
+  String get settings_conflict_fieldListSeparator => ', ';
 
   @override
   String get settings_conflict_next_tooltip => 'Next conflict';
@@ -22936,6 +23165,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_decompression_endLimit_dialog_title => 'END Limit';
 
   @override
+  String get settings_decompression_header_icd => 'Isobaric Counterdiffusion';
+
+  @override
+  String get settings_decompression_icdWarnings => 'Warn on ICD risk';
+
+  @override
+  String get settings_decompression_icdWarnings_subtitle =>
+      'Shows a rule-of-fifths assessment in the ICD calculator when switching from a more helium-rich to a more nitrogen-rich gas.';
+
+  @override
   String get settings_decompression_cnsMethodTitle => 'CNS calculation';
 
   @override
@@ -23126,9 +23365,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_language_appBar_title => 'Language';
-
-  @override
-  String get settings_language_selected => 'Selected';
 
   @override
   String get settings_language_systemDefault => 'System Default';
@@ -24281,6 +24517,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signatures_handoff_title => 'Hand your device to';
+
+  @override
+  String get signatures_buddySignature => 'Buddy Signature';
 
   @override
   String get signatures_instructorSignature => 'Instructor Signature';
@@ -25682,10 +25921,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insights_summary_depthDistribution_title => 'Depth Distribution';
-
-  @override
-  String get insights_summary_diveTypes_semanticLabel =>
-      'Pie chart showing dive type distribution';
 
   @override
   String get insights_summary_diveTypes_title => 'Dive Types';
@@ -27628,16 +27863,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_edit_appBar_edit => 'Edit Trip';
 
   @override
-  String get trips_edit_button_add => 'Add Trip';
-
-  @override
   String get trips_edit_button_cancel => 'Cancel';
 
   @override
   String get trips_edit_button_save => 'Save';
-
-  @override
-  String get trips_edit_button_update => 'Update Trip';
 
   @override
   String get trips_edit_dialog_discard => 'Discard';
@@ -31106,6 +31335,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fill in missing tank data on imported dives using the default preset';
 
   @override
+  String get tankPresets_defaultStartPressure => 'Default start pressure';
+
+  @override
+  String get tankPresets_defaultStartPressure_subtitle =>
+      'Filled in on new tanks, and on imported tanks with no start pressure when the default tank is applied to imports';
+
+  @override
+  String tankPresets_defaultStartPressure_range(String max, String min) {
+    return 'Enter a pressure from $min to $max';
+  }
+
+  @override
   String get tankPresets_new_title => 'New Tank Preset';
 
   @override
@@ -34254,6 +34495,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Region unknown - using worldwide hotline';
 
   @override
+  String emergencyCard_regionManual(String region) {
+    return 'Region: $region, set manually';
+  }
+
+  @override
+  String get emergencyCard_regionChange => 'Change region';
+
+  @override
+  String get emergencyCard_regionPicker_title => 'Emergency region';
+
+  @override
+  String get emergencyCard_regionPicker_automatic =>
+      'Automatic (most recent dive)';
+
+  @override
+  String get emergencyCard_regionPicker_search => 'Search countries';
+
+  @override
+  String get emergencyCard_regionPicker_noMatches => 'No matching countries';
+
+  @override
   String get emergencyCard_noDiverData =>
       'No diver profile data. Add emergency contacts, medical and insurance details in Diver Profile settings.';
 
@@ -36089,6 +36351,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_placeNameLanguage_subtitle =>
       'Used when country, region, town and body of water are looked up from coordinates. Existing sites are not changed.';
+
+  @override
+  String settings_language_placeNameOffer_title(String language) {
+    return 'Store place names in $language?';
+  }
+
+  @override
+  String settings_language_placeNameOffer_body(
+    String current,
+    String language,
+  ) {
+    return 'Country and region names looked up for your sites are stored in $current. Switch to $language for new lookups? You can then look up your existing sites again.';
+  }
+
+  @override
+  String settings_language_placeNameOffer_keep(String current) {
+    return 'Keep $current';
+  }
+
+  @override
+  String get settings_language_placeNameOffer_switch => 'Switch';
 
   @override
   String get settings_coordinateFormat_decimalDegrees => 'Decimal degrees';
@@ -43195,6 +43478,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'Which carried cylinders the simulated ascent (TTS, ceiling and stops) may switch to at each depth. Only gases recorded on the dive are considered.';
 
   @override
+  String get settings_decompression_header_ascentRate => 'Ascent rate';
+
+  @override
+  String get settings_decompression_header_ascentRate_subtitle =>
+      'The rates the profile\'s ascent-rate colours and events use. The safety review keeps its own fixed limits, so changing these never alters reviewed dives.';
+
+  @override
+  String get settings_decompression_ascentRateThresholds =>
+      'Ascent rate thresholds';
+
+  @override
+  String settings_decompression_ascentRateThresholds_subtitle(
+    String critical,
+    String warning,
+  ) {
+    return 'Warning $warning, critical $critical';
+  }
+
+  @override
+  String get settings_decompression_ascentRateWarning => 'Warning';
+
+  @override
+  String get settings_decompression_ascentRateCritical => 'Critical';
+
+  @override
   String get settings_decompression_header_dataSources =>
       'Data Source Preferences';
 
@@ -44995,6 +45303,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not switch profile revision.';
 
   @override
+  String get diveLog_profileEditor_revisionLegacyHint =>
+      'Saved before revision history; not linked to a computer';
+
+  @override
   String diveLog_sources_sectionTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -45304,6 +45616,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String backup_operation_created(String size) {
     return 'Backup created: $size';
+  }
+
+  @override
+  String backup_operation_createdLocalOnlyLocked(String size) {
+    return 'Backup created: $size. It was saved on this device only: enter your encryption passphrase to upload backups to the cloud.';
   }
 
   @override
